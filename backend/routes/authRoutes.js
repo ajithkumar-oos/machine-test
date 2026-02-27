@@ -6,11 +6,9 @@ import User from "../models/User.js";
 const router = express.Router();
 
 const signToken = (user) =>
-  jwt.sign(
-    { id: user._id, role: user.role, email: user.email },
-    process.env.JWT_SECRET,
-    { expiresIn: "1h" }
-  );
+  jwt.sign({ id: user._id, role: user.role, email: user.email }, process.env.JWT_SECRET, {
+    expiresIn: "1h"
+  });
 
 // Register
 router.post("/register", async (req, res) => {

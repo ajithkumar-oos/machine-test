@@ -1,16 +1,21 @@
-import JWT from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
 
 export const protect = (req, res, next) => {
-    const auth = req.headers.authorization;
-    const token = auth?.startwith("bearer")?auth.split("")[1]:null;
+  const auth = req.headers.authorization;
 
-    if(!token)return res.status(401).json({message: "no token. authorization denied"});
+  const token = auth?.startsWith("Bearer ")
+    ? auth.split(" ")[1]
+    : null;
 
-    try{
-        const decoded = JWT.verify(token,process.env.JWT_SECRETE);
-        req.user = decoded.user;
-        next();
-    }catch{
-        res.status(401).json({message:"token is not valid"});
-    }
+  if (!token) {
+    return res.status(401).json({ message: "No token. Authorization denied." });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded; // { id, role, email }
+    next();
+  } catch (err) {
+    return res.status(401).json({ message: "Invalid token." });
+  }
 };
