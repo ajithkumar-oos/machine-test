@@ -3,11 +3,17 @@ STEPS TO RUN FRONT END :
 
 1. FIRST GO TO MAIN FOLDER MACHINE TEST
 2. THEN OPEN TERMINAL, COMMANDPROMT TYPE CD<SPACE>TAB IT WILL SHOW U FRONTEND FOLDER
-3.  THEN TYPE npm run dev is commandpromt
+3. TYPE ( inside command prompt )
+npm install
+npm run dev 
+
 
     STEP TO RUN BACKEND:
 1. FIRST GO TO MAIN FOLDER MACHINE TEST
 
 2. THEN OPEN TERMINAL, COMMANDPROMT TYPE CD<SPACE>TAB IT WILL SHOW U BACKEND  FOLDER
 
-3.THEN TYPE npm run dev is commandpromt
+3.THEN TYPE ( inside command prompt )
+npm install
+ npm run dev 
+  
